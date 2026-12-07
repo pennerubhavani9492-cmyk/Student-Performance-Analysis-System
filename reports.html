@@ -1,0 +1,43 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Reports</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>Student Analytics</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html">Registration</a>
+        <a href="records.html">Student Records</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="reports.html">Reports</a>
+    </nav>
+</header>
+
+<main class="dashboard">
+    <div class="dashboard-heading">
+        <h1>Student Performance Reports</h1>
+        <p>View individual student academic performance.</p>
+    </div>
+
+    <div class="card">
+        <h2>Performance Summary</h2>
+        <p id="reportSummary">Loading reports...</p>
+    </div>
+
+    <div class="card">
+        <h2>Individual Student Reports</h2>
+        <div id="reportList"></div>
+    </div>
+</main>
+
+<script src="reports.js"></script>
+</body>
+</html>
+```

@@ -1,0 +1,1124 @@
+
+/* GENERAL DESIGN */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f7fc;
+    color: #243b73;
+    line-height: 1.6;
+}
+
+/* NAVIGATION */
+header {
+    background: linear-gradient(135deg, #182b59, #4169e1);
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+header h2 {
+    font-size: 25px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ffd700;
+}
+
+/* HOME PAGE */
+.hero {
+    text-align: center;
+    padding: 110px 20px;
+    background: linear-gradient(135deg, #e4edff, #ffffff);
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+#about, #features {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+#about h2, #features h2 {
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+#about p, #features p {
+    color: #555;
+    font-size: 16px;
+}
+
+/* BUTTONS */
+button {
+    background: #4169e1;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 5px;
+}
+
+button:hover {
+    background: #243b73;
+    transform: translateY(-2px);
+}
+
+/* FEATURE CARDS */
+.features-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.card {
+    background: white;
+    width: 280px;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(36,59,115,0.08);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(36,59,115,0.15);
+}
+
+.card h2, .card h3 {
+    color: #243b73;
+    margin: 12px 0;
+}
+
+.card p {
+    color: #666;
+}
+
+/* REGISTRATION AND DASHBOARD SECTIONS */
+.registration {
+    width: 92%;
+    max-width: 950px;
+    margin: 45px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(36,59,115,0.08);
+    text-align: center;
+}
+
+.registration h1 {
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+/* INPUT FIELDS */
+.registration input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #d5ddeb;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.registration input:focus {
+    border-color: #4169e1;
+    box-shadow: 0 0 5px rgba(65,105,225,0.2);
+}
+
+.registration form button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+}
+
+/* SUCCESS MESSAGE */
+#message {
+    color: #16834a;
+    font-weight: bold;
+    text-align: center;
+    margin: 15px;
+}
+
+/* SEARCH FIELD */
+#searchInput {
+    max-width: 450px;
+    margin: 15px auto;
+}
+
+/* STUDENT RECORDS TABLE */
+.registration table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background: white;
+}
+
+.registration th {
+    background: #243b73;
+    color: white;
+    padding: 13px;
+}
+
+.registration td {
+    padding: 12px;
+    border: 1px solid #e0e6f0;
+    color: #333;
+}
+
+.registration tr:nth-child(even) {
+    background: #f3f6fc;
+}
+
+.registration tr:hover {
+    background: #e4edff;
+}
+
+/* CHART */
+.chart-container {
+    width: 95%;
+    max-width: 800px;
+    height: 350px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(36,59,115,0.08);
+}
+
+#marksChart {
+    width: 100%;
+    max-height: 300px;
+}
+
+/* PERFORMANCE INSIGHTS */
+#performanceMessage {
+    line-height: 2;
+    color: #444;
+    margin-top: 20px;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 70px 15px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .features-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 95%;
+    }
+
+    .registration {
+        width: 95%;
+        padding: 18px;
+        overflow-x: auto;
+    }
+
+    .registration table {
+        min-width: 600px;
+    }
+
+    .chart-container {
+        height: 300px;
+        padding: 10px;
+    }
+}
+
+/* PROFESSIONAL DASHBOARD */
+
+.dashboard {
+    width: 92%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.dashboard-heading {
+    margin-bottom: 30px;
+}
+
+.dashboard-heading h1 {
+    font-size: 30px;
+    color: #243b73;
+}
+
+.dashboard-heading p {
+    color: #666;
+    margin-top: 8px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 40px;
+}
+
+.dashboard-cards .card {
+    width: 100%;
+    margin: 0;
+    border-left: 5px solid #4169e1;
+}
+
+.dashboard-cards .card h2 {
+    font-size: 32px;
+    color: #4169e1;
+}
+
+.dashboard-section {
+    margin-bottom: 30px;
+}
+
+.dashboard-section h2 {
+    margin-bottom: 15px;
+}
+
+.insights-card {
+    width: 100%;
+    margin: 25px 0;
+    text-align: left;
+}
+
+@media (max-width: 768px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 24px;
+    }
+}
+
+/* MODERN HOMEPAGE */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.main-header {
+    background: #123d75;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.main-header h2 {
+    margin: 0;
+}
+
+.main-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.main-header nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.main-header nav a:hover {
+    color: #9ddcff;
+}
+
+.hero {
+    min-height: 420px;
+    padding: 65px 8%;
+    background: linear-gradient(120deg, #eaf4ff, #d5e8ff);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.hero-content {
+    flex: 1 1 350px;
+}
+
+.hero-tag, .section-tag {
+    color: #1976d2;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    color: #123d75;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #2588dc;
+}
+
+.hero p {
+    color: #52647a;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.primary-btn, .secondary-btn {
+    padding: 13px 23px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.primary-btn {
+    background: #1769c2;
+    color: white;
+}
+
+.secondary-btn {
+    border: 2px solid #1769c2;
+    color: #1769c2;
+}
+
+.hero-visual {
+    flex: 1 1 260px;
+    display: flex;
+    justify-content: center;
+}
+
+.visual-card {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    width: 280px;
+    box-shadow: 0 15px 40px #123d7520;
+}
+
+.visual-icon {
+    font-size: 55px;
+}
+
+.visual-card h3 {
+    color: #123d75;
+}
+
+.visual-card p, .visual-labels {
+    color: #68788b;
+}
+
+.visual-bar {
+    height: 12px;
+    background: #e3edfa;
+    border-radius: 20px;
+    margin: 25px 0 12px;
+}
+
+.visual-bar span {
+    display: block;
+    width: 78%;
+    height: 100%;
+    background: #2686dc;
+    border-radius: 20px;
+}
+
+.visual-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+    padding: 45px 7%;
+    background: white;
+}
+
+.stat-box {
+    padding: 25px;
+    text-align: center;
+    background: #f4f8ff;
+    border-radius: 14px;
+}
+
+.stat-box h2 {
+    font-size: 32px;
+}
+
+.stat-box h3 {
+    color: #123d75;
+}
+
+.stat-box p {
+    color: #68788b;
+}
+
+.about-section, .features-section {
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.about-section {
+    background: #f4f8ff;
+}
+
+.about-section h2, .features-section h2 {
+    color: #123d75;
+    font-size: 30px;
+}
+
+.about-section p {
+    max-width: 750px;
+    margin: 15px auto;
+    line-height: 1.9;
+    color: #5d6b7b;
+}
+
+.feature-intro {
+    color: #68788b;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.feature-card {
+    padding: 28px;
+    background: white;
+    border: 1px solid #e1eaf5;
+    border-radius: 15px;
+    text-align: left;
+    text-decoration: none;
+    box-shadow: 0 5px 20px #123d7510;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px #123d7520;
+}
+
+.feature-icon {
+    font-size: 38px;
+}
+
+.feature-card h3 {
+    color: #123d75;
+}
+
+.feature-card p {
+    color: #68788b;
+    line-height: 1.7;
+}
+
+.feature-card span {
+    color: #1976d2;
+    font-weight: bold;
+}
+
+.main-footer {
+    padding: 30px 15px;
+    background: #123d75;
+    color: white;
+    text-align: center;
+}
+
+.main-footer p {
+    color: #d5e5f7;
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    .main-header {
+        justify-content: center;
+    }
+
+    .main-header nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+}
+
+/* NEW DASHBOARD FEATURES */
+.dashboard .card {
+    margin-bottom: 22px;
+    padding: 24px;
+    border-radius: 14px;
+}
+
+.dashboard input,
+.dashboard select {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    margin: 10px 0 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.dashboard button {
+    background: #1769c2;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.dashboard button:hover {
+    background: #123d75;
+}
+
+#progressResult {
+    margin-top: 18px;
+    font-weight: bold;
+    color: #1769c2;
+}
+
+#performanceMessage p,
+#achievementList p {
+    padding: 12px;
+    margin: 10px 0;
+    background: #f0f6ff;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+/* ===== MODERN ANALYTICS DASHBOARD ===== */
+
+.analytics-page {
+    background: #f3f6fc;
+    color: #24324b;
+}
+
+.analytics-page .dashboard {
+    max-width: 1150px;
+    width: 92%;
+    margin: 35px auto;
+}
+
+.analytics-hero {
+    background: linear-gradient(120deg, #172c67, #3478d4, #6b65d8);
+    color: white;
+    padding: 42px;
+    border-radius: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    box-shadow: 0 12px 30px rgba(40, 75, 150, 0.18);
+}
+
+.analytics-hero h1 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.analytics-hero p {
+    color: #e5edff;
+    margin: 0;
+}
+
+.hero-tag {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #5386e8;
+}
+
+.analytics-hero .hero-tag {
+    color: #d7e6ff;
+}
+
+.hero-icon {
+    font-size: 75px;
+}
+
+.analytics-page .dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.analytics-page .card {
+    background: white;
+    border: 1px solid #e7ecf5;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(35, 55, 100, 0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.analytics-page .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(35, 55, 100, 0.12);
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-icon, .feature-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.stat-card h3 {
+    color: #66748c;
+    font-size: 15px;
+}
+
+.stat-card h2 {
+    font-size: 34px;
+    color: #2864c5;
+    margin: 10px 0;
+}
+
+.stat-card p, .panel-description {
+    color: #8994a8;
+    font-size: 13px;
+}
+
+.analytics-panel {
+    margin-bottom: 25px;
+}
+
+.analytics-panel h2,
+.feature-panel h2 {
+    color: #253b67;
+    margin: 10px 0;
+}
+
+.panel-heading p,
+.feature-panel p {
+    color: #7b879c;
+    line-height: 1.6;
+}
+
+.analytics-page .chart-container {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    margin-top: 20px;
+}
+
+.insights-card #performanceMessage {
+    background: #f4f7ff;
+    border-radius: 12px;
+    padding: 18px;
+    line-height: 2;
+    margin-top: 18px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.feature-panel {
+    min-width: 0;
+}
+
+.feature-panel label {
+    display: block;
+    font-weight: 600;
+    margin: 16px 0 7px;
+    color: #445575;
+}
+
+.feature-panel input,
+.feature-panel select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #dce3ef;
+    border-radius: 9px;
+    background: #fbfcff;
+    font-size: 14px;
+}
+
+.feature-panel button {
+    margin-top: 18px;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(100deg, #2868d7, #665bd4);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.feature-panel button:hover {
+    opacity: 0.9;
+}
+
+#progressResult,
+#achievementList {
+    margin-top: 18px;
+    line-height: 1.9;
+}
+
+.analytics-footer {
+    text-align: center;
+    color: #8994a8;
+    padding: 28px 10px;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    .analytics-page .dashboard-cards,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-hero {
+        padding: 25px;
+    }
+
+    .analytics-hero h1 {
+        font-size: 24px;
+    }
+
+    .hero-icon {
+        font-size: 45px;
+    }
+
+    .analytics-page .chart-container {
+        height: 260px;
+    }
+
+    .analytics-page header {
+        flex-wrap: wrap;
+    }
+}
+
+/* ===== PROFESSIONAL DASHBOARD DESIGN ===== */
+
+.dashboard {
+    width: 92%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.dashboard-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.dashboard-heading h1 {
+    color: #173b70;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.dashboard-heading p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.card,
+.dashboard-section {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 22px rgba(30, 64, 120, 0.09);
+    border: 1px solid #e8eef8;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover,
+.dashboard-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 28px rgba(30, 64, 120, 0.15);
+}
+
+.dashboard-cards .card {
+    text-align: center;
+    border-top: 4px solid #3182ce;
+}
+
+.dashboard-cards .card h3 {
+    color: #64748b;
+    font-size: 17px;
+}
+
+.dashboard-cards .card h2 {
+    color: #2563eb;
+    font-size: 32px;
+    margin-top: 12px;
+}
+
+.dashboard-section {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 30px;
+}
+
+.dashboard-section h2,
+.insights-card h2 {
+    color: #173b70;
+    margin-bottom: 20px;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 350px;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.insights-card {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 30px;
+    line-height: 1.9;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .dashboard {
+        width: 95%;
+        padding: 10px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 26px;
+    }
+
+    .chart-container {
+        height: 280px;
+    }
+}
+/* ===== PREMIUM STUDENT ANALYTICS DASHBOARD ===== */
+
+.analytics-page {
+    background: #f3f6ff;
+    color: #263653;
+}
+
+.analytics-page .dashboard {
+    max-width: 1250px;
+    width: 92%;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+.analytics-page .dashboard-heading {
+    text-align: left;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #172c67, #3478d4, #7564d8);
+    color: white;
+}
+
+.analytics-page .dashboard-heading h1 {
+    color: white;
+    font-size: 32px;
+}
+
+.analytics-page .dashboard-heading p {
+    color: #e5edff;
+}
+
+.analytics-page .dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.analytics-page .card,
+.analytics-page .dashboard-section {
+    width: 100%;
+    min-width: 0;
+    background: white;
+    border: 1px solid #e4eaf5;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(35, 65, 120, 0.08);
+}
+
+.analytics-page .dashboard-cards .card {
+    border-top: 5px solid #4385e8;
+    text-align: center;
+}
+
+.analytics-page .dashboard-cards .card h2 {
+    color: #2868d7;
+    font-size: 36px;
+}
+
+.analytics-page .dashboard-section {
+    margin: 25px 0;
+}
+
+.analytics-page .chart-container {
+    width: 100%;
+    height: 380px;
+    max-width: none;
+    margin: 20px 0 0;
+    padding: 15px;
+    position: relative;
+}
+
+.analytics-page .chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.analytics-page .insights-card {
+    width: 100%;
+    text-align: left;
+}
+
+.analytics-page .card:hover,
+.analytics-page .dashboard-section:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(35, 65, 120, 0.13);
+}
+
+.analytics-page #performanceMessage p,
+.analytics-page #achievementList p {
+    background: #f1f6ff;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 10px;
+}
+
+.analytics-page .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.analytics-page .feature-panel {
+    width: 100%;
+    min-width: 0;
+}
+
+.analytics-page .analytics-footer {
+    text-align: center;
+    padding: 30px;
+    color: #718096;
+}
+
+@media (max-width: 768px) {
+    .analytics-page .dashboard-cards,
+    .analytics-page .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-page .dashboard-heading h1 {
+        font-size: 25px;
+    }
+
+    .analytics-page .chart-container {
+        height: 280px;
+    }
+}

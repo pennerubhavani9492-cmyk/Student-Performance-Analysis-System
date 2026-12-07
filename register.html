@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+    <h2>Student Analytics</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html">Registration</a>
+        <a href="records.html">Student Records</a>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+    <section class="registration">
+
+        <h1>Student Registration</h1>
+        <p>Enter Student Details</p>
+
+        <form id="studentForm">
+
+            <input type="text" id="studentName"
+            placeholder="Student Name" required>
+
+            <input type="text" id="rollNumber"
+            placeholder="Roll Number" required>
+
+            <input type="number" id="marks"
+            placeholder="Total Marks" min="0" max="100" required>
+
+            <input type="number" id="attendance"
+            placeholder="Attendance Percentage" min="0" max="100" required>
+
+            <button type="submit">Register Student</button>
+
+        </form>
+
+    </section>
+
+    <p id="message"></p>
+
+<script src="register.js"></script>
+</body>
+</html>
+
+

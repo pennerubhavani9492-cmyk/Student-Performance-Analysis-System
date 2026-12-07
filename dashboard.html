@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="analytics-page">
+
+<header>
+    <h2>🎓 Student Analytics</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html">Registration</a>
+        <a href="records.html">Student Records</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="reports.html">Reports</a>
+    </nav>
+</header>
+
+<main class="dashboard">
+
+    <section class="analytics-hero">
+        <div>
+            <span class="hero-tag">ACADEMIC OVERVIEW</span>
+            <h1>Student Performance Dashboard</h1>
+            <p>Track progress. Discover potential. Celebrate success.</p>
+        </div>
+        <div class="hero-icon">📊</div>
+    </section>
+
+    <section class="dashboard-cards">
+        <div class="card stat-card">
+            <div class="stat-icon">👩‍🎓</div>
+            <h3>Total Students</h3>
+            <h2 id="totalStudents">0</h2>
+            <p>Registered students</p>
+        </div>
+
+        <div class="card stat-card">
+            <div class="stat-icon">📚</div>
+            <h3>Average Marks</h3>
+            <h2 id="averageMarks">0</h2>
+            <p>Overall academic score</p>
+        </div>
+
+        <div class="card stat-card">
+            <div class="stat-icon">📅</div>
+            <h3>Average Attendance</h3>
+            <h2 id="averageAttendance">0%</h2>
+            <p>Class attendance</p>
+        </div>
+    </section>
+
+    <section class="card analytics-panel">
+        <div class="panel-heading">
+            <div>
+                <span class="hero-tag">DATA VISUALIZATION</span>
+                <h2>📈 Student Marks Analysis</h2>
+                <p>Compare academic scores at a glance.</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="marksChart"></canvas>
+        </div>
+    </section>
+
+    <section class="card analytics-panel insights-card">
+        <span class="hero-tag">SMART ANALYSIS</span>
+        <h2>✨ Smart Student Success Insights</h2>
+        <p class="panel-description">
+            Personalized observations based on student marks and attendance.
+        </p>
+        <div id="performanceMessage">Loading insights...</div>
+    </section>
+
+    <section class="feature-grid">
+
+        <div class="card feature-panel">
+            <div class="feature-icon">📈</div>
+            <h2>Student Progress Tracker</h2>
+            <p>Compare previous exam marks with current performance.</p>
+
+            <label for="progressStudent">Select Student</label>
+            <select id="progressStudent">
+                <option value="">Select a student</option>
+            </select>
+
+            <label for="previousMarks">Previous Exam Marks</label>
+            <input type="number" id="previousMarks"
+                   min="0" max="100" placeholder="Enter previous marks">
+
+            <button type="button" id="compareBtn">Compare Progress →</button>
+            <div id="progressResult"></div>
+        </div>
+
+        <div class="card feature-panel">
+            <div class="feature-icon">🏆</div>
+            <h2>Student Achievement Badges</h2>
+            <p>Celebrate academic milestones and student achievements.</p>
+            <div id="achievementList">Loading achievements...</div>
+        </div>
+
+    </section>
+
+    <footer class="analytics-footer">
+        <p>Student Analytics | Turning Student Data into Success ✨</p>
+    </footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

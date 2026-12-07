@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+    <h2>Student Analytics</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html">Registration</a>
+        <a href="records.html">Student Records</a>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+    <section class="registration">
+        <h1>Student Records</h1>
+        <input
+    type="text"
+    id="searchInput"
+    placeholder="Search by student name or roll number"
+>
+
+<button id="sortBtn">Sort by Marks (High to Low)</button>
+<button id="downloadBtn">Download Student Records</button>
+
+<table border="1" width="100%">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>Marks</th>
+            <th>Attendance</th>
+            <th>Result</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody id="studentTable"></tbody>
+</table>
+    </section>
+
+    <script src="records.js"></script>
+</body>
+</html>
